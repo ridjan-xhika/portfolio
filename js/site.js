@@ -2,7 +2,29 @@
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const projects = JSON.parse($('#project-data').textContent);
+const projects = window.PROJECTS || [];
+
+// ---- Project cards are built from js/projects.js (edit that file, not the HTML) ----
+const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const bars = (n, cls = '') => Array.from({ length: n }, () => `<i${cls}></i>`).join('');
+const ART = {
+  jake: () => `<div class="mini-orbit"><i></i><i></i><div class="jake-core"><span></span></div></div><div class="jake-message"><span class="status-dot"></span> Hey Jake, let’s build something.</div><div class="voice-wave">${bars(18)}</div>`,
+  pixels: () => `<div class="pixel-editor"><div class="mini-title"><span class="window-dots"></span> mygimp.rs</div><div class="pixel-grid">${Array.from({ length: 64 }, (_, i) => `<i class="p${(i % 8 + Math.floor(i / 8)) % 5}" style="--i:${i}"></i>`).join('')}</div><div class="pixel-tools"><span>↖</span><span>＋</span><span>□</span><span>◒</span><span>⌁</span></div></div>`,
+  chart: () => `<div class="chart-art"><div class="mini-title">response / visibility</div><div class="chart-bars">${[24, 38, 33, 55, 47, 66, 73, 61, 80, 94].map(h => `<i style="--h:${h}%"></i>`).join('')}</div><div class="chart-baseline"><span>QUESTION</span><span>INSIGHT ↗</span></div></div>`,
+  kanban: () => { const col = (t, n) => `<div><span>${t}</span>${bars(n).replace(/<i><\/i>/g, '<i><b></b><em></em></i>')}</div>`; return `<div class="kanban-art">${col('TO DO', 3)}${col('BUILDING', 2)}${col('SHIPPED', 2)}</div>`; },
+  vision: () => `<div class="vision-art"><div class="camera-grid"></div><div class="detection-box"><span>motion detected</span><i></i></div><span class="camera-label"><b></b> CAMERA / 01</span></div>`,
+  data: () => `<div class="data-art"><svg viewBox="0 0 380 160"><path class="area" d="M0 135L35 122L70 128L105 90L140 106L175 58L210 72L245 31L280 54L315 16L350 32L380 9V160H0Z"/><path class="line" d="M0 135L35 122L70 128L105 90L140 106L175 58L210 72L245 31L280 54L315 16L350 32L380 9"/></svg><div class="data-key"><i></i> patterns, made visible</div></div>`,
+  radar: () => `<div class="radar-art"><div class="radar-disc"><i></i><b></b><span></span></div><div class="radar-code">packet → inspect<br>question → understand</div></div>`,
+  code: () => `<div class="code-art"><span class="code-muted">// less repetition. same information.</span><div>aaabbbbcccdde</div><span class="code-arrow">↓ encode</span><div class="code-result">a3b4c3d2e1<span>_</span></div></div>`,
+};
+$('#projects-grid').insertAdjacentHTML('beforeend', projects.map(p => `<article class="project-card ${p.featured ? 'project-featured ' : ''}reveal" data-category="${esc(p.category)}" data-project="${esc(p.id)}">
+  <div class="project-art art-${esc(p.art)}" aria-hidden="true">${(ART[p.art] || ART.code)()}</div>
+  <div class="project-content"><div class="project-meta"><span>${esc(p.eyebrow)}</span><span>${esc(p.year)}</span></div>
+  <h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p><ul class="tags" aria-label="Technologies">${p.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="project-actions"><button class="text-button" data-open-project="${esc(p.id)}">Inside the project <span aria-hidden="true">↗</span><span class="sr-only">: ${esc(p.name)}</span></button><a class="repo-link" href="https://github.com/ridjan-xhika/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.name)} on GitHub">GitHub <span aria-hidden="true">↗</span></a></div></div>
+</article>`).join(''));
+$('#project-total').textContent = String(projects.length).padStart(2, '0');
+$('#project-count').textContent = `${projects.length} projects`;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let motionEnabled = !reducedMotion.matches;
 try { motionEnabled = motionEnabled && localStorage.getItem('portfolio-motion') !== 'off'; } catch { /* Private browsing can restrict storage. */ }
@@ -128,12 +150,13 @@ const terminalInput = $('#terminal-input');
 const history = [];
 let historyPosition = 0;
 const responses = {
-  help: () => 'whoami     Meet Ridjan\nprojects   Browse the project list\nskills     Look at the workbench\nexperience Summer 2026 internships\nctf        Challenges and write-ups\nmusic      The coding soundtrack\ncontact    Say hello\nclear      Start with a fresh terminal',
+  help: () => 'whoami     Meet Ridjan\nprojects   Browse the project list\nskills     Look at the workbench\nexperience Summer 2026 internships\nctf        Challenges and write-ups\nblog       Machine writeups\nmusic      The coding soundtrack\ncontact    Say hello\nclear      Start with a fresh terminal',
   whoami: () => 'Ridjan Xhika — also known as Joker.\nEpitech student, developer, and CTF player.\nUsually on Linux. Always asking how it works.',
   skills: () => 'C · Rust · Python · JavaScript · TypeScript\nReact · Node.js · GTK · OpenCV · Dash\nLinux · Git · Docker · MySQL\nReverse engineering · web security · CTFs',
   projects: () => projects.map((p, i) => String(i + 1).padStart(2, '0') + '  ' + p.name).join('\n') + '\n\nOpen a project card above for details and code.',
   experience: () => 'June–August 2026 / Web development internships\n\nAttavi Couture — attavicouture.com\nAssogba Estate Group — assogbaestategroup.com\n\nBuilt websites for both companies.',
-  ctf: () => 'DAMCTF 2025: RISCy Business & Hidden-Orongutang.\nDawgCTF 2025: participation with OwlSec.\n\nWrite-ups: github.com/ridjan-xhika/damctf',
+  ctf: () => 'DAMCTF 2025: RISCy Business & Hidden-Orongutang.\nDawgCTF 2025: participation with OwlSec.\n\nMachine writeups: blog.dev-sec.lol\nDAMCTF write-ups: github.com/ridjan-xhika/damctf',
+  blog: () => 'Rooted boxes, step by step → blog.dev-sec.lol',
   music: () => 'Anime in the headphones.\nTry the Spotify player just below this section.',
   contact: () => 'Email: joker4life@duck.com\nGitHub: github.com/ridjan-xhika\nOr follow the LinkedIn link in the footer.',
 };

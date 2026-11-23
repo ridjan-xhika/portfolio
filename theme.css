@@ -1,0 +1,60 @@
+/* ==========================================================================
+   dev-sec theme — the ONE place to change the look of every dev-sec.lol site.
+   Served at https://www.dev-sec.lol/theme.css and linked by:
+     - www.dev-sec.lol        (this portfolio)
+     - blog.dev-sec.lol       (CTF writeups, Next.js on Vercel)
+     - timetable.dev-sec.lol  (J.A.R.V.I.S. timetable, Vercel)
+   Change a token below, push to GitHub, and all three sites follow.
+   ========================================================================== */
+
+@font-face{font-family:Space;src:url('https://www.dev-sec.lol/assets/fonts/space-grotesk-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Space;src:url('https://www.dev-sec.lol/assets/fonts/space-grotesk-500.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Space;src:url('https://www.dev-sec.lol/assets/fonts/space-grotesk-700.ttf') format('truetype');font-weight:700;font-display:swap}
+
+:root{
+  /* Surfaces */
+  --bg:#101411;
+  --surface:#171d18;
+  --surface-2:#1c241e;
+  --line:#303a2f;
+  /* Text */
+  --text:#f0f2e9;
+  --muted:#adb6aa;
+  --dim:#798576;
+  /* Accents */
+  --accent:#d2f7ab;      /* main lime highlight */
+  --accent-ink:#11180f;  /* text on top of --accent */
+  --mint:#83dbc2;
+  --lavender:#bcb2ef;
+  --amber:#f2cf7a;
+  --danger:#ff8a8a;
+  /* Type */
+  --font:Space,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"JetBrains Mono",monospace;
+  /* Shape */
+  --radius:14px;
+  --radius-sm:8px;
+  --wrap:1200px;
+  color-scheme:dark;
+}
+
+/* ---- Shared building blocks (used by blog + timetable; the portfolio has its own richer CSS) ---- */
+.ds-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--line)}
+.ds-brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:500 1rem/1.2 var(--font);letter-spacing:-.02em}
+.ds-brand small{display:block;font:400 .62rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.ds-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;font:500 1.05rem/1 var(--font);color:var(--text);background:var(--surface)}
+.ds-mark span{color:var(--accent)}
+.ds-sites{display:flex;gap:4px;flex-wrap:wrap;font:400 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ds-sites a{color:var(--muted);text-decoration:none;padding:9px 12px;border:1px solid transparent;border-radius:999px;transition:color .2s,border-color .2s}
+.ds-sites a:hover{color:var(--accent)}
+.ds-sites a[aria-current]{color:var(--accent);border-color:var(--line);background:var(--surface)}
+.ds-eyebrow{font:400 .64rem/1.65 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.ds-btn{display:inline-flex;align-items:center;gap:8px;font:500 .9rem/1 var(--font);padding:12px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ds-btn:hover{background:transparent;color:var(--accent)}
+.ds-btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.ds-btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.ds-btn.danger{background:transparent;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.ds-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.ds-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0;border-top:1px solid var(--line);color:var(--dim);font:400 .8rem/1.5 var(--mono)}
+.ds-footer a{color:var(--muted);text-decoration:none}
+.ds-footer a:hover{color:var(--accent)}
