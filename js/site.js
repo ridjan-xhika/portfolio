@@ -158,7 +158,7 @@ const responses = {
   ctf: () => 'DAMCTF 2025: RISCy Business & Hidden-Orongutang.\nDawgCTF 2025: participation with OwlSec.\n\nMachine writeups: blog.dev-sec.lol\nDAMCTF write-ups: github.com/ridjan-xhika/damctf',
   blog: () => 'Rooted boxes, step by step → blog.dev-sec.lol',
   music: () => 'Anime in the headphones.\nTry the Spotify player just below this section.',
-  contact: () => 'Email: joker4life@duck.com\nGitHub: github.com/ridjan-xhika\nOr follow the LinkedIn link in the footer.',
+  contact: () => 'Email: ridjan.xhika@epitech.eu\nGitHub: github.com/ridjan-xhika\nOr follow the LinkedIn link in the footer.',
 };
 function runCommand(command) {
   const raw = command.trim();
@@ -212,10 +212,10 @@ $('#copy-email').addEventListener('click', async () => {
   const status = $('#copy-status');
   try {
     if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText('joker4life@duck.com');
+    await navigator.clipboard.writeText('ridjan.xhika@epitech.eu');
     status.textContent = 'Email copied.';
   } catch {
-    status.textContent = 'Copy this address: joker4life@duck.com';
+    status.textContent = 'Copy this address: ridjan.xhika@epitech.eu';
   }
 });
 
